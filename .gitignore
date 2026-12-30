@@ -1,0 +1,8 @@
+node_modules/
+data/
+.gen-tmp/
+config/settings.local.json
+.DS_Store
+config/models.tuned.json
+*.bak-*
+.vscode/

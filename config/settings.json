@@ -1,0 +1,30 @@
+{
+  "$comment": "Réglages par défaut. Pour changer une valeur sur cette machine sans toucher ce fichier, créez config/settings.local.json avec seulement les clés à remplacer.",
+  "server": {
+    "host": "127.0.0.1",
+    "port": 7870
+  },
+  "ollama": {
+    "url": "http://127.0.0.1:11434",
+    "model": "qwen3.5:4b",
+    "think": false,
+    "contextLength": 16384,
+    "maxAgentSteps": 8,
+    "unloadBeforeGeneration": true
+  },
+  "drawThings": {
+    "address": "127.0.0.1:7859",
+    "sharedSecret": null,
+    "presets": "config/models.json"
+  },
+  "web": {
+    "provider": "wikipedia",
+    "searxngUrl": null,
+    "maxResults": 5,
+    "maxPageChars": 6000,
+    "timeoutMs": 12000
+  },
+  "storage": {
+    "runs": "data/runs"
+  }
+}

@@ -1,0 +1,38 @@
+import * as flatbuffers from 'flatbuffers';
+import { ControlInputType } from './control-input-type.js';
+import { ControlMode } from './control-mode.js';
+export declare class Control {
+    bb: flatbuffers.ByteBuffer | null;
+    bb_pos: number;
+    __init(i: number, bb: flatbuffers.ByteBuffer): Control;
+    static getRootAsControl(bb: flatbuffers.ByteBuffer, obj?: Control): Control;
+    static getSizePrefixedRootAsControl(bb: flatbuffers.ByteBuffer, obj?: Control): Control;
+    file(): string | null;
+    file(optionalEncoding: flatbuffers.Encoding): string | Uint8Array | null;
+    weight(): number;
+    guidanceStart(): number;
+    guidanceEnd(): number;
+    noPrompt(): boolean;
+    globalAveragePooling(): boolean;
+    downSamplingRate(): number;
+    controlMode(): ControlMode;
+    targetBlocks(index: number): string;
+    targetBlocks(index: number, optionalEncoding: flatbuffers.Encoding): string | Uint8Array;
+    targetBlocksLength(): number;
+    inputOverride(): ControlInputType;
+    static startControl(builder: flatbuffers.Builder): void;
+    static addFile(builder: flatbuffers.Builder, fileOffset: flatbuffers.Offset): void;
+    static addWeight(builder: flatbuffers.Builder, weight: number): void;
+    static addGuidanceStart(builder: flatbuffers.Builder, guidanceStart: number): void;
+    static addGuidanceEnd(builder: flatbuffers.Builder, guidanceEnd: number): void;
+    static addNoPrompt(builder: flatbuffers.Builder, noPrompt: boolean): void;
+    static addGlobalAveragePooling(builder: flatbuffers.Builder, globalAveragePooling: boolean): void;
+    static addDownSamplingRate(builder: flatbuffers.Builder, downSamplingRate: number): void;
+    static addControlMode(builder: flatbuffers.Builder, controlMode: ControlMode): void;
+    static addTargetBlocks(builder: flatbuffers.Builder, targetBlocksOffset: flatbuffers.Offset): void;
+    static createTargetBlocksVector(builder: flatbuffers.Builder, data: flatbuffers.Offset[]): flatbuffers.Offset;
+    static startTargetBlocksVector(builder: flatbuffers.Builder, numElems: number): void;
+    static addInputOverride(builder: flatbuffers.Builder, inputOverride: ControlInputType): void;
+    static endControl(builder: flatbuffers.Builder): flatbuffers.Offset;
+    static createControl(builder: flatbuffers.Builder, fileOffset: flatbuffers.Offset, weight: number, guidanceStart: number, guidanceEnd: number, noPrompt: boolean, globalAveragePooling: boolean, downSamplingRate: number, controlMode: ControlMode, targetBlocksOffset: flatbuffers.Offset, inputOverride: ControlInputType): flatbuffers.Offset;
+}

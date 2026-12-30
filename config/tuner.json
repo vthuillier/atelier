@@ -1,0 +1,270 @@
+{
+  "$comment": "Pilote automatique (src/tuner). Il n'essaie QUE les variantes et les plages déclarées ici, ne télécharge rien, ne supprime rien et n'écrit que config/models.tuned.json. Une variante dont un fichier manque est ignorée.",
+  "idleMinutes": 0,
+  "pauseMinutes": 2,
+  "promoteMargin": 0.04,
+  "judgeRepeats": 3,
+  "atelierUrl": "http://127.0.0.1:7870",
+  "seeds": [
+    1234,
+    4242
+  ],
+  "weights": {
+    "judge": 0.6,
+    "motion": 0.15,
+    "sharpness": 0.15,
+    "flicker": 0.1,
+    "speed": 0.15
+  },
+  "targets": {
+    "animate": {
+      "kind": "animate",
+      "description": "Animate a still photo into a 2-second video (image to video), keeping the subject and scene faithful while performing the described action.",
+      "video": true,
+      "targetRenderSeconds": 360,
+      "maxRenderSeconds": 1200,
+      "cases": [
+        {
+          "name": "pompier",
+          "image": "data/tuner/bench/pompier.png",
+          "seconds": 2,
+          "prompt": "A firefighter in a futuristic cyberpunk city stands on a rooftop at night, neon lights glowing in the background with flying cars and skyscrapers. The camera remains fixed as he slowly reaches behind his back with his right hand, grasps the hose nozzle attached to his suit, raises it with both hands, and points it straight ahead upward. A powerful horizontal jet of white water shoots forward from the nozzle. The firefighter’s posture shifts slightly to align his body with the direction of the spray, ending in a confident stance ready to fight the fire."
+        },
+        {
+          "name": "renard",
+          "image": "data/tuner/bench/renard.png",
+          "seconds": 2,
+          "prompt": "The red fox keeps sleeping curled up in the lavender field; its chest rises and falls slowly with each breath, one ear twitches once, and the lavender stalks sway gently in a light breeze. Static camera, soft warm evening light."
+        }
+      ],
+      "variants": {
+        "wan22-14b-lightning": {
+          "preset": {
+            "label": "Wan 2.2 I2V A14B + Lightning (image → vidéo)",
+            "model": "wan_v2.2_a14b_hne_i2v_q6p_svd.ckpt",
+            "requires": [
+              "wan_v2.2_a14b_hne_i2v_q6p_svd.ckpt",
+              "wan_v2.2_a14b_lne_i2v_q6p_svd.ckpt",
+              "umt5_xxl_encoder_q8p.ckpt",
+              "wan_v2.1_video_vae_f16.ckpt",
+              "wan_v2.2_a14b_hne_i2v_lightning_v1.0_lora_f16.ckpt",
+              "wan_v2.2_a14b_lne_i2v_lightning_v1.0_lora_f16.ckpt"
+            ],
+            "refiner": {
+              "model": "wan_v2.2_a14b_lne_i2v_q6p_svd.ckpt",
+              "start": 0.1
+            },
+            "loras": [
+              {
+                "file": "wan_v2.2_a14b_hne_i2v_lightning_v1.0_lora_f16.ckpt",
+                "weight": 1,
+                "mode": "Base"
+              },
+              {
+                "file": "wan_v2.2_a14b_lne_i2v_lightning_v1.0_lora_f16.ckpt",
+                "weight": 1,
+                "mode": "Refiner"
+              }
+            ],
+            "steps": 8,
+            "guidance": 1,
+            "shift": 5,
+            "sampler": "UniPCTrailing",
+            "imageStrength": 1
+          },
+          "params": {
+            "steps": {
+              "min": 4,
+              "max": 12,
+              "step": 2
+            },
+            "shift": {
+              "min": 3,
+              "max": 8,
+              "step": 1
+            },
+            "refinerStart": {
+              "min": 0.1,
+              "max": 0.5,
+              "step": 0.1
+            },
+            "loraWeight": {
+              "min": 0.7,
+              "max": 1.2,
+              "step": 0.1
+            },
+            "sampler": {
+              "values": [
+                "UniPCTrailing",
+                "EulerATrailing",
+                "DPMPP2MTrailing",
+                "DDIMTrailing"
+              ]
+            }
+          }
+        },
+        "wan21-1.3b-funinp": {
+          "preset": {
+            "label": "Wan 2.1 1.3B Fun InP (image → vidéo)",
+            "model": "wan_2.1_1.3b_v1.1_fun_inp_q8p.ckpt",
+            "requires": [
+              "wan_2.1_1.3b_v1.1_fun_inp_q8p.ckpt",
+              "umt5_xxl_encoder_q8p.ckpt",
+              "open_clip_xlm_roberta_large_vit_h14_f16.ckpt",
+              "wan_v2.1_video_vae_f16.ckpt"
+            ],
+            "refiner": null,
+            "loras": [],
+            "steps": 30,
+            "guidance": 6,
+            "shift": 5,
+            "sampler": "EulerATrailing",
+            "imageStrength": 1
+          },
+          "params": {
+            "steps": {
+              "min": 20,
+              "max": 40,
+              "step": 5
+            },
+            "guidance": {
+              "min": 4,
+              "max": 7,
+              "step": 0.5
+            },
+            "shift": {
+              "min": 3,
+              "max": 8,
+              "step": 1
+            },
+            "sampler": {
+              "values": [
+                "EulerATrailing",
+                "UniPCTrailing",
+                "DPMPP2MTrailing"
+              ]
+            }
+          }
+        }
+      },
+      "champion": {
+        "variant": "wan22-14b-lightning",
+        "params": {
+          "steps": 8,
+          "shift": 5,
+          "refinerStart": 0.1,
+          "loraWeight": 1,
+          "sampler": "UniPCTrailing"
+        }
+      }
+    },
+    "video": {
+      "kind": "video",
+      "description": "Text to 2-second video (Wan 2.2 TI2V 5B), landscape.",
+      "video": true,
+      "targetRenderSeconds": 200,
+      "maxRenderSeconds": 700,
+      "cases": [
+        {
+          "name": "port",
+          "seconds": 2,
+          "width": 832,
+          "height": 448,
+          "prompt": "A small Mediterranean fishing harbour at sunrise, wooden boats gently rocking on calm water, a seagull flies across the frame from left to right, warm golden light, slow camera push-in, cinematic, highly detailed."
+        }
+      ],
+      "variants": {
+        "wan22-ti2v-5b": {
+          "preset": {},
+          "params": {
+            "steps": {
+              "min": 20,
+              "max": 40,
+              "step": 5
+            },
+            "guidance": {
+              "min": 3,
+              "max": 7,
+              "step": 0.5
+            },
+            "shift": {
+              "min": 3,
+              "max": 8,
+              "step": 1
+            },
+            "sampler": {
+              "values": [
+                "EulerATrailing",
+                "UniPCTrailing",
+                "DPMPP2MTrailing"
+              ]
+            }
+          }
+        }
+      },
+      "champion": {
+        "variant": "wan22-ti2v-5b",
+        "params": {
+          "steps": 30,
+          "guidance": 5,
+          "shift": 5,
+          "sampler": "EulerATrailing"
+        }
+      }
+    },
+    "image": {
+      "kind": "image",
+      "description": "Text to image (FLUX.3 klein 5.6B, distilled: guidance stays 1).",
+      "video": false,
+      "targetRenderSeconds": 50,
+      "maxRenderSeconds": 240,
+      "cases": [
+        {
+          "name": "portrait",
+          "width": 832,
+          "height": 1216,
+          "prompt": "Close-up portrait of an elderly fisherman with a weathered face and a grey wool cap, natural window light, shallow depth of field, photorealistic, fine skin texture."
+        },
+        {
+          "name": "affiche",
+          "width": 1024,
+          "height": 1024,
+          "prompt": "Minimalist travel poster of Mont Saint-Michel at dusk, flat colours, clean geometric shapes, the words \"MONT SAINT-MICHEL\" in bold letters at the bottom."
+        }
+      ],
+      "variants": {
+        "flux3-klein": {
+          "preset": {},
+          "params": {
+            "steps": {
+              "min": 8,
+              "max": 28,
+              "step": 4
+            },
+            "shift": {
+              "min": 8,
+              "max": 20,
+              "step": 2
+            },
+            "sampler": {
+              "values": [
+                "DDIMTrailing",
+                "EulerATrailing",
+                "UniPCTrailing",
+                "DPMPP2MTrailing"
+              ]
+            }
+          }
+        }
+      },
+      "champion": {
+        "variant": "flux3-klein",
+        "params": {
+          "steps": 16,
+          "shift": 16,
+          "sampler": "DDIMTrailing"
+        }
+      }
+    }
+  }
+}

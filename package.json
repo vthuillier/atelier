@@ -1,0 +1,30 @@
+{
+  "name": "atelier",
+  "version": "0.1.0",
+  "description": "Studio local : un agent Ollama pilote Draw Things pour créer images, retouches et vidéos",
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "start": "node src/server.ts",
+    "dev": "node --watch src/server.ts",
+    "typecheck": "tsc -p .",
+    "gen": "./scripts/gen-drawthings.sh",
+    "autopilot": "node src/tuner/main.ts"
+  },
+  "type": "module",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "engines": {
+    "node": ">=26"
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "^1.14.7",
+    "@grpc/proto-loader": "^0.8.1",
+    "@hono/node-server": "^2.1.13",
+    "flatbuffers": "^25.9.23",
+    "hono": "^5.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
+  }
+}

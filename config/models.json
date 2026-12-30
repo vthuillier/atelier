@@ -1,0 +1,129 @@
+{
+ "$comment": "Préréglages Draw Things par type de création. Les valeurs viennent des configurations recommandées de drawthingsai/community-models. width/height : multiples de 64. sampler et seedMode : noms de vendor/drawthings/config.fbs.",
+ "image": {
+  "label": "FLUX.3 [klein] 5.6B",
+  "model": "flux_3_klein_i8x.ckpt",
+  "width": 1024,
+  "height": 1024,
+  "steps": 16,
+  "guidance": 1,
+  "shift": 16,
+  "sampler": "DDIMTrailing",
+  "seedMode": "ScaleAlike",
+  "resolutionDependentShift": false,
+  "negativePrompt": ""
+ },
+ "edit": {
+  "label": "FLUX.3 [klein] 5.6B (références)",
+  "model": "flux_3_klein_i8x.ckpt",
+  "width": 1024,
+  "height": 1024,
+  "steps": 16,
+  "guidance": 1,
+  "shift": 16,
+  "sampler": "DDIMTrailing",
+  "seedMode": "ScaleAlike",
+  "resolutionDependentShift": false,
+  "maxReferences": 10,
+  "negativePrompt": ""
+ },
+ "video": {
+  "label": "Wan 2.2 TI2V 5B",
+  "model": "wan_v2.2_5b_ti2v_q8p.ckpt",
+  "requires": [
+   "wan_v2.2_5b_ti2v_q8p.ckpt",
+   "umt5_xxl_encoder_q8p.ckpt",
+   "wan_v2.2_video_vae_f16.ckpt"
+  ],
+  "width": 832,
+  "height": 448,
+  "frames": 49,
+  "maxFrames": 97,
+  "fps": 24,
+  "imageStrength": 0.8,
+  "steps": 30,
+  "guidance": 5,
+  "shift": 5,
+  "sampler": "EulerATrailing",
+  "seedMode": "ScaleAlike",
+  "resolutionDependentShift": false,
+  "negativePrompt": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走"
+ },
+ "animate": {
+  "label": "Wan 2.2 I2V A14B + Lightning (image → vidéo)",
+  "model": "wan_v2.2_a14b_hne_i2v_q6p_svd.ckpt",
+  "requires": [
+   "wan_v2.2_a14b_hne_i2v_q6p_svd.ckpt",
+   "wan_v2.2_a14b_lne_i2v_q6p_svd.ckpt",
+   "umt5_xxl_encoder_q8p.ckpt",
+   "wan_v2.1_video_vae_f16.ckpt",
+   "wan_v2.2_a14b_hne_i2v_lightning_v1.0_lora_f16.ckpt",
+   "wan_v2.2_a14b_lne_i2v_lightning_v1.0_lora_f16.ckpt"
+  ],
+  "refiner": {
+   "model": "wan_v2.2_a14b_lne_i2v_q6p_svd.ckpt",
+   "start": 0.1
+  },
+  "loras": [
+   {
+    "file": "wan_v2.2_a14b_hne_i2v_lightning_v1.0_lora_f16.ckpt",
+    "weight": 1,
+    "mode": "Base"
+   },
+   {
+    "file": "wan_v2.2_a14b_lne_i2v_lightning_v1.0_lora_f16.ckpt",
+    "weight": 1,
+    "mode": "Refiner"
+   }
+  ],
+  "width": 832,
+  "height": 480,
+  "frames": 33,
+  "maxFrames": 81,
+  "fps": 16,
+  "imageStrength": 1,
+  "steps": 8,
+  "guidance": 1,
+  "shift": 5,
+  "sampler": "UniPCTrailing",
+  "seedMode": "ScaleAlike",
+  "resolutionDependentShift": false,
+  "negativePrompt": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走，闪光，画面突然变亮，画面闪烁"
+ },
+ "photo": {
+  "label": "Chroma1 HD (photo ultra réaliste, précis, ~11 min)",
+  "model": "chroma_1_hd_r0.1_q8p.ckpt",
+  "requires": [
+   "chroma_1_hd_r0.1_q8p.ckpt",
+   "t5_xxl_encoder_q6p.ckpt",
+   "flux_1_vae_f16.ckpt"
+  ],
+  "width": 832,
+  "height": 1216,
+  "steps": 40,
+  "guidance": 4,
+  "shift": 1,
+  "sampler": "DDIMTrailing",
+  "seedMode": "ScaleAlike",
+  "resolutionDependentShift": true,
+  "negativePrompt": "blurry, plastic skin, airbrushed, extra fingers, deformed hands, cartoon, painting, watermark, text, low quality, oversaturated"
+ },
+ "photoFast": {
+  "label": "Chroma1 HD (photo ultra réaliste, rapide, ~5 min)",
+  "model": "chroma_1_hd_r0.1_q8p.ckpt",
+  "requires": [
+   "chroma_1_hd_r0.1_q8p.ckpt",
+   "t5_xxl_encoder_q6p.ckpt",
+   "flux_1_vae_f16.ckpt"
+  ],
+  "width": 832,
+  "height": 1216,
+  "steps": 16,
+  "guidance": 4,
+  "shift": 1,
+  "sampler": "DDIMTrailing",
+  "seedMode": "ScaleAlike",
+  "resolutionDependentShift": true,
+  "negativePrompt": "blurry, plastic skin, airbrushed, extra fingers, deformed hands, cartoon, painting, watermark, text, low quality, oversaturated"
+ }
+}
